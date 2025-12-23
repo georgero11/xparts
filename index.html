@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xparts Colombia - Autopartes Hyundai & Kia</title>
+  <style>
+    :root {
+      --primary: #ff6b00;
+      --secondary: #e63946;
+      --dark: #121212;
+      --light: #ffffff;
+      --gray: #333333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .logo-container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.5));
+      /* Asegura que el fondo transparente se vea bien */
+      background: transparent;
+    }
+
+    .categorias {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .categoria-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--light);
+    }
+
+    .categoria-btn:hover,
+    .categoria-btn.active {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .producto {
+      background: rgba(30, 30, 30, 0.7);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+    }
+
+    .producto img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #222;
+    }
+
+    .precio {
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+
+    .categoria-label {
+      font-size: 0.9em;
+      color: #aaa;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0a0a0a;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .productos {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <!-- 🔻 Logo de Xparts Colombia SIN FONDO (transparente) 🔻 -->
+      <img src="logo.png" alt="Xparts Colombia" class="logo">
+    </div>
+    <h1>🚗 Autopartes Hyundai & Kia</h1>
+    <p>Repuestos originales y compatibles para modelos 2020-2025</p>
+  </header>
+
+  <div class="categorias">
+    <button class="categoria-btn active" data-cat="todos">Todos</button>
+    <button class="categoria-btn" data-cat="motor">Motor</button>
+    <button class="categoria-btn" data-cat="electricos">Eléctricos</button>
+  </div>
+
+  <div class="productos">
+    <!-- Producto 1: Bobina de encendido para Kia Picanto -->
+    <div class="producto" data-categoria="electricos">
+      <img src="https://via.placeholder.com/300x200/222/ddd?text=Bobina+Kia+Picanto" alt="Bobina de encendido Kia Picanto">
+      <h3>Bobina de Encendido Kia Picanto</h3>
+      <p>Compatible con modelos 2020 a 2025. Repuesto original Hyundai/Kia.</p>
+      <div class="precio">$75.900 COP</div>
+      <div class="categoria-label">Eléctricos</div>
+    </div>
+
+    <!-- Ejemplo adicional: Bujía para Hyundai Accent -->
+    <div class="producto" data-categoria="motor">
+      <img src="https://via.placeholder.com/300x200/222/ddd?text=Bujía+Hyundai" alt="Bujía Hyundai Accent">
+      <h3>Bujía Iridium Hyundai Accent</h3>
+      <p>Alta durabilidad y rendimiento para motores de gasolina. Compatible 2020-2025.</p>
+      <div class="precio">$45.000 COP</div>
+      <div class="categoria-label">Motor</div>
+    </div>
+
+    <!-- Ejemplo adicional: Sensor de posición del cigüeñal -->
+    <div class="producto" data-categoria="electricos">
+      <img src="https://via.placeholder.com/300x200/222/ddd?text=Sensor+Cigüeñal" alt="Sensor de posición del cigüeñal">
+      <h3>Sensor de Posición Cigüeñal</h3>
+      <p>Original Hyundai/Kia. Para modelos 2020-2025. Garantía 12 meses.</p>
+      <div class="precio">$89.000 COP</div>
+      <div class="categoria-label">Eléctricos</div>
+    </div>
+
+    <!-- Ejemplo adicional: Filtro de aire -->
+    <div class="producto" data-categoria="motor">
+      <img src="https://via.placeholder.com/300x200/222/ddd?text=Filtro+Aire" alt="Filtro de Aire Hyundai">
+      <h3>Filtro de Aire Premium</h3>
+      <p>Mejora el rendimiento y ahorra combustible. Compatible con Hyundai Elantra y Kia K5.</p>
+      <div class="precio">$32.000 COP</div>
+      <div class="categoria-label">Motor</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>📞 Contáctanos: +57 3142674403 | 📧 xpartscolombia@gmail.com</p>
+    <p>📍 Envíos a toda Colombia | 🚚 Entrega en 24-48 horas</p>
+    <p style="margin-top: 10px; font-size: 0.9em; color: #777;">
+      © 2025 Xparts Colombia. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.categoria-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.categoria-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.producto').forEach(p => {
+          if (cat === 'todos' || p.dataset.categoria === cat) {
+            p.style.display = 'block';
+          } else {
+            p.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
